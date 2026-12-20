@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פרוג ושות' · התפריט</title>
+<meta name="description" content="התפריט של פרוג ושות', ארלוזורוב 29, רמת גן. ראשונות, סלטים, פיצות מתנור אבן, כריכים, קינוחים, קוקטיילים, בירות, יין ואלכוהול.">
+<meta name="theme-color" content="#131110">
+<meta property="og:title" content="פרוג ושות' · התפריט">
+<meta property="og:description" content="ארלוזורוב 29, רמת גן">
+<meta property="og:image" content="assets/media/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/media/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=59e0da05ec">
+<script>
+  // ערכת צבעים: ברירת מחדל כהה. ?theme=light / ?theme=dark בכתובת, או הכפתור בפינה.
+  (function () {
+    var t = null;
+    try {
+      t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("frug-theme");
+    } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    // שפה: עברית כברירת מחדל. ?lang=en בכתובת, או כפתור EN (נשמר בדפדפן).
+    var l = null;
+    try {
+      l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("frug-lang");
+    } catch (e) {}
+    if (l === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#menu">דילוג לתפריט</a>
+
+<div class="page">
+  <header class="hero">
+    <img class="hero__media" src="assets/media/hero.jpg" width="900" height="1200" alt="" fetchpriority="high">
+    <div class="hero__controls">
+    <button class="theme-toggle" type="button" aria-label="החלפת ערכת צבעים">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lang-toggle" type="button" lang="en" aria-label="English">EN</button>
+    </div>
+    <div class="hero__content">
+      <img class="hero__logo" src="assets/brand/logo-white.png" width="720" height="720" alt="פרוג ושות'">
+      <a class="hero__addr" id="venue-address" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>ארלוזורוב 29, רמת גן</span>
+      </a>
+    </div>
+  </header>
+
+  <aside class="notices" id="notices" aria-label="מבצעים" hidden></aside>
+
+  <nav class="tabs" aria-label="קטגוריות התפריט">
+    <div class="tabs__scroll" id="tabs"></div>
+  </nav>
+
+  <main id="menu" tabindex="-1">
+    <noscript><p class="noscript">כדי לצפות בתפריט יש להפעיל JavaScript בדפדפן.</p></noscript>
+  </main>
+
+  <section class="vibe" id="vibe" aria-labelledby="vibe-title" hidden>
+    <h2 class="vibe__title" id="vibe-title">האווירה</h2>
+    <div class="vibe__strip" id="vibe-strip"></div>
+  </section>
+
+  <footer class="foot">
+    <img class="foot__logo" src="assets/brand/logo-white.png" width="720" height="720" alt="" loading="lazy" data-logo>
+    <p class="foot__addr" id="foot-address"></p>
+    <div class="foot__links" id="foot-links"></div>
+    <p class="foot__fine" id="foot-fine"></p>
+  </footer>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <button class="sheet__close" type="button" aria-label="סגירה">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="sheet__media" id="sheet-media"></div>
+  <div class="sheet__body">
+    <h2 class="sheet__title" id="sheet-title"></h2>
+    <p class="sheet__desc" id="sheet-desc"></p>
+    <p class="sheet__note" id="sheet-note"></p>
+    <div class="sheet__meta" id="sheet-meta"></div>
+  </div>
+</dialog>
+
+<dialog class="promo" id="promo" aria-labelledby="promo-title" aria-describedby="promo-text">
+  <button class="sheet__close promo__close" type="button" aria-label="סגירה">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="promo__top">
+    <svg class="promo__art promo__art--margarita" viewBox="0 0 360 190" aria-hidden="true">
+      <path d="M0 12H360" stroke="#1b1305" stroke-width="2"/><path fill-rule="evenodd" fill="#b8322a" d="M6 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM30 18l7 9-7 9-7-9zM16 22a3 3 0 1 0 .1 0zM44 22a3 3 0 1 0 .1 0z"/><path fill-rule="evenodd" fill="#1b1305" d="M66 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM90 18l7 9-7 9-7-9zM76 22a3 3 0 1 0 .1 0zM104 22a3 3 0 1 0 .1 0z"/><path fill-rule="evenodd" fill="#2f7d5b" d="M126 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM150 18l7 9-7 9-7-9zM136 22a3 3 0 1 0 .1 0zM164 22a3 3 0 1 0 .1 0z"/><path fill-rule="evenodd" fill="#b8322a" d="M186 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM210 18l7 9-7 9-7-9zM196 22a3 3 0 1 0 .1 0zM224 22a3 3 0 1 0 .1 0z"/><path fill-rule="evenodd" fill="#1b1305" d="M246 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM270 18l7 9-7 9-7-9zM256 22a3 3 0 1 0 .1 0zM284 22a3 3 0 1 0 .1 0z"/><path fill-rule="evenodd" fill="#2f7d5b" d="M306 12h48v34l-8 7-8-7-8 7-8-7-8 7-8-7zM330 18l7 9-7 9-7-9zM316 22a3 3 0 1 0 .1 0zM344 22a3 3 0 1 0 .1 0z"/>
+      <g transform="translate(62 92) scale(0.95)"><g class="promo__glass" style="--i:0">
+        <path d="M-36 0H36C36 20 17 23 13 34C10 44 -10 44 -13 34C-17 23 -36 20 -36 0Z" fill="#fff" fill-opacity=".45"/>
+        <path d="M-33 6H33C30 19 15 22 11 32C8 41 -8 41 -11 32C-15 22 -30 19 -33 6Z" fill="#f2762e"/>
+        <path d="M0 41V78" stroke="#fff" stroke-width="5"/><path d="M-19 80H19" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-36 0H36" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <circle cx="27" cy="-5" r="13" fill="#5f9e3a"/><circle cx="27" cy="-5" r="10" fill="#d9ec9a"/><path d="M27 -15V5M17 -5H37M20 -12L34 2M34 -12L20 2" stroke="#5f9e3a" stroke-width="1.6"/>
+      </g></g>
+      <g transform="translate(298 92) scale(0.95)"><g class="promo__glass" style="--i:2">
+        <path d="M-36 0H36C36 20 17 23 13 34C10 44 -10 44 -13 34C-17 23 -36 20 -36 0Z" fill="#fff" fill-opacity=".45"/>
+        <path d="M-33 6H33C30 19 15 22 11 32C8 41 -8 41 -11 32C-15 22 -30 19 -33 6Z" fill="#7fb53c"/>
+        <path d="M0 41V78" stroke="#fff" stroke-width="5"/><path d="M-19 80H19" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-36 0H36" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <circle cx="27" cy="-5" r="13" fill="#5f9e3a"/><circle cx="27" cy="-5" r="10" fill="#d9ec9a"/><path d="M27 -15V5M17 -5H37M20 -12L34 2M34 -12L20 2" stroke="#5f9e3a" stroke-width="1.6"/>
+      </g></g>
+      <g transform="translate(180 80) scale(1.15)"><g class="promo__glass" style="--i:1">
+        <path d="M-36 0H36C36 20 17 23 13 34C10 44 -10 44 -13 34C-17 23 -36 20 -36 0Z" fill="#fff" fill-opacity=".45"/>
+        <path d="M-33 6H33C30 19 15 22 11 32C8 41 -8 41 -11 32C-15 22 -30 19 -33 6Z" fill="#d8344a"/>
+        <path d="M0 41V78" stroke="#fff" stroke-width="5"/><path d="M-19 80H19" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-36 0H36" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <circle cx="27" cy="-5" r="13" fill="#5f9e3a"/><circle cx="27" cy="-5" r="10" fill="#d9ec9a"/><path d="M27 -15V5M17 -5H37M20 -12L34 2M34 -12L20 2" stroke="#5f9e3a" stroke-width="1.6"/>
+      </g></g>
+    </svg>
+    <svg class="promo__art promo__art--wine" viewBox="0 0 360 190" aria-hidden="true">
+      <path d="M180 78C146 22 112 4 78 4C40 4 14 34 14 78C14 122 40 152 78 152C112 152 146 134 180 78C214 22 248 4 282 4C320 4 346 34 346 78C346 122 320 152 282 152C248 152 214 134 180 78Z" fill="none" stroke="#eaa640" stroke-opacity=".55" stroke-width="9"/>
+      <g transform="translate(78 58) scale(1.15)"><g class="promo__glass" style="--i:0">
+        <path d="M-21 0H21C26 24 20 43 0 45C-20 43 -26 24 -21 0Z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M-20.500 16C-12 12 -6 20 2 17C10 14 14 14 20.500 16C20 31 14 40 0 41C-14 40 -20 31 -20.500 16Z" fill="#f3d98b"/>
+        <path d="M-14 6C-15 10 -15 13 -15 16" stroke="#fff" stroke-opacity=".7" stroke-width="2.500" stroke-linecap="round" fill="none"/>
+        <path d="M0 46V82" stroke="#fff" stroke-width="4.500"/><path d="M-17 84H17" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+      </g></g>
+      <g transform="translate(282 58) scale(1.15)"><g class="promo__glass" style="--i:2">
+        <path d="M-21 0H21C26 24 20 43 0 45C-20 43 -26 24 -21 0Z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M-20.500 16C-12 12 -6 20 2 17C10 14 14 14 20.500 16C20 31 14 40 0 41C-14 40 -20 31 -20.500 16Z" fill="#f2a0a0"/>
+        <path d="M-14 6C-15 10 -15 13 -15 16" stroke="#fff" stroke-opacity=".7" stroke-width="2.500" stroke-linecap="round" fill="none"/>
+        <path d="M0 46V82" stroke="#fff" stroke-width="4.500"/><path d="M-17 84H17" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+      </g></g>
+      <g transform="translate(180 38) scale(1.42)"><g class="promo__glass" style="--i:1">
+        <path d="M-21 0H21C26 24 20 43 0 45C-20 43 -26 24 -21 0Z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M-20.500 16C-12 12 -6 20 2 17C10 14 14 14 20.500 16C20 31 14 40 0 41C-14 40 -20 31 -20.500 16Z" fill="#d0324c"/>
+        <path d="M-14 6C-15 10 -15 13 -15 16" stroke="#fff" stroke-opacity=".7" stroke-width="2.500" stroke-linecap="round" fill="none"/>
+        <path d="M0 46V82" stroke="#fff" stroke-width="4.500"/><path d="M-17 84H17" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+      </g></g>
+    </svg>
+  </div>
+  <div class="promo__body">
+    <p class="promo__kicker" id="promo-kicker"></p>
+    <h2 class="promo__title" id="promo-title"></h2>
+    <p class="promo__text" id="promo-text"></p>
+    <a class="btn btn--primary" id="promo-book" href="#" target="_blank" rel="noopener"></a>
+    <button class="btn" id="promo-menu" type="button"></button>
+  </div>
+</dialog>
+
+<script src="menu-data.js?v=f84682e8bd"></script>
+<script src="app.js?v=d438c135a4"></script>
+</body>
+</html>
